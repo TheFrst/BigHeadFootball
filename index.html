@@ -1,9 +1,17 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Big Head Football</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Big Head Football: a quick 1v1 arcade football game with big-headed players and power-ups. Play the computer or a friend, free in your phone or laptop browser.">
+<meta name="theme-color" content="#1d6a3a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yPJhrjPom9yTRb1z/QwVaZnEydjDBb4svQz3s8XOQ+8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%231d6a3a'%2F%3E%3Ccircle%20cx%3D'32'%20cy%3D'28'%20r%3D'20'%20fill%3D'%23f0b27a'%2F%3E%3Ccircle%20cx%3D'25'%20cy%3D'25'%20r%3D'3.2'%20fill%3D'%232a2105'%2F%3E%3Ccircle%20cx%3D'39'%20cy%3D'25'%20r%3D'3.2'%20fill%3D'%232a2105'%2F%3E%3Cpath%20d%3D'M23%2034q9%208%2018%200'%20fill%3D'none'%20stroke%3D'%232a2105'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%2F%3E%3Ccircle%20cx%3D'49'%20cy%3D'50'%20r%3D'9'%20fill%3D'%23f7f6ef'%20stroke%3D'%230f2a19'%20stroke-width%3D'3'%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Baloo+2:wght@500;600;700;800&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
 /* Layout: arena first (always alive — a CPU demo plays behind the menu), match setup underneath. Single committed look: a sunny kampung stadium, chalk lines, yellow scoreboard. */
 :root{
@@ -105,14 +113,28 @@ button{cursor:pointer}
 .keys kbd{font-family:var(--body);font-weight:800;background:rgba(0,0,0,.25);border-radius:6px;padding:0 6px;color:var(--chalk);font-size:13px}
 .setup .go{align-self:flex-start;font-size:22px;padding:12px 28px}
 @media (prefers-reduced-motion:reduce){.go:active{transform:none}}
-</style>
 
+/* polish: 48px touch targets, narrow-phone fit, credit line */
+.chip{min-height:48px;display:inline-flex;align-items:center;padding:0 16px}
+.go,.ghost{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.seg button{min-height:48px}
+.pcard input{min-height:48px}
+.heads button{min-height:48px}
+.sw button{width:48px;height:48px;padding:9px;border:0;background-clip:content-box!important;box-shadow:none}
+.sw button[aria-pressed="true"]{transform:none;box-shadow:inset 0 0 0 3px var(--chalk)}
+@media (max-width:480px){.heads{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html,body{overflow-x:hidden}
+.credit{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 0;color:var(--chalk-dim);font-weight:700;font-size:14px}
+.credit svg{width:24px;height:24px;flex:none}
+</style>
+</head>
+<body>
 <div class="app">
   <header class="top">
     <h1>Big Head Football</h1>
     <div class="bar">
       <button class="chip" id="pause" type="button" hidden>Pause</button>
-      <button class="chip" id="mute" type="button" aria-pressed="false">Sound on</button>
+      <button class="chip" id="mute" type="button" aria-pressed="true">Sound off</button>
     </div>
   </header>
 
@@ -181,6 +203,7 @@ button{cursor:pointer}
     <p class="keys" id="keys"></p>
     <button class="go" id="kickoff" type="button">Kick off</button>
   </section>
+  <footer class="credit"><svg viewBox="0 0 100 100" role="img" aria-label="TheFrst"><defs><clipPath id="bhf-front"><rect x="-20" y="52" width="140" height="60" transform="rotate(-24 50 52)"/></clipPath></defs><ellipse cx="50" cy="52" rx="44" ry="17" fill="none" stroke="#7c4dff" stroke-width="7" transform="rotate(-24 50 52)"/><path fill="#ffffff" d="M46 14h15v74H45V35l-11 5V26z"/><ellipse cx="50" cy="52" rx="44" ry="17" fill="none" stroke="#7c4dff" stroke-width="7" transform="rotate(-24 50 52)" clip-path="url(#bhf-front)"/></svg><span>Made by TheFrst</span></footer>
 </div>
 
 <script>
@@ -377,7 +400,7 @@ function syncSetup(){
 }
 
 /* ---------- audio ---------- */
-let AC=null,noise=null,muted=false;
+let AC=null,noise=null,muted=true;
 function initAudio(){
   if(AC){if(AC.state==='suspended')AC.resume();return}
   try{AC=new (window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate*2;noise=AC.createBuffer(1,n,AC.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}catch(e){AC=null}
