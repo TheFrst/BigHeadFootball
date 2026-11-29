@@ -6,7 +6,7 @@
 <title>Big Head Football</title>
 <meta name="description" content="Big Head Football: a quick 1v1 arcade football game with big-headed players and power-ups. Play the computer or a friend, free in your phone or laptop browser.">
 <meta name="theme-color" content="#1d6a3a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yPJhrjPom9yTRb1z/QwVaZnEydjDBb4svQz3s8XOQ+8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yPJhrjPom9yTRb1z/QwVaZnEydjDBb4svQz3s8XOQ+8=' https://static.cloudflareinsights.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%231d6a3a'%2F%3E%3Ccircle%20cx%3D'32'%20cy%3D'28'%20r%3D'20'%20fill%3D'%23f0b27a'%2F%3E%3Ccircle%20cx%3D'25'%20cy%3D'25'%20r%3D'3.2'%20fill%3D'%232a2105'%2F%3E%3Ccircle%20cx%3D'39'%20cy%3D'25'%20r%3D'3.2'%20fill%3D'%232a2105'%2F%3E%3Cpath%20d%3D'M23%2034q9%208%2018%200'%20fill%3D'none'%20stroke%3D'%232a2105'%20stroke-width%3D'3'%20stroke-linecap%3D'round'%2F%3E%3Ccircle%20cx%3D'49'%20cy%3D'50'%20r%3D'9'%20fill%3D'%23f7f6ef'%20stroke%3D'%230f2a19'%20stroke-width%3D'3'%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,6 +126,7 @@ button{cursor:pointer}
 html,body{overflow-x:hidden}
 .credit{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 0;color:var(--chalk-dim);font-weight:700;font-size:14px}
 .credit svg{width:24px;height:24px;flex:none}
+.visits{margin:6px 0 0;text-align:center;color:var(--chalk-dim);font-size:12px;font-weight:700}
 </style>
 </head>
 <body>
@@ -939,4 +940,6 @@ requestAnimationFrame(frame);
 })();
 </script>
 
+<p class="visits">We only count visits: no cookies, nothing personal.</p>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b6e78d54e2f6449f90bd5bf7bc7903ce"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
